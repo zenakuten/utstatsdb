@@ -599,6 +599,9 @@ $numweapons = 0;
 $result = sql_queryn($link, "SELECT pwk_weapon,pwk_frags,pwk_kills,pwk_deaths,pwk_held,pwk_suicides,pwk_fired,pwk_hits,pwk_damage FROM {$dbpre}pwkills WHERE pwk_player=$pnum");
 while (list($weapon,$frags,$kills,$deaths,$held,$suicides,$fired,$hits,$damage) = sql_fetch_row($result)) {
   if ($frags || $kills || $deaths || $held || $suicides || $fired || $hits || $damage) {
+    // Handle weapons that no longer exist in the weapons table
+    if (!isset($weapons[$weapon]))
+      $weapons[$weapon] = array('Unknown', 0, 0);
     // Look for existing matching wskills description
     $weap = -1;
     $secondary = 0;
